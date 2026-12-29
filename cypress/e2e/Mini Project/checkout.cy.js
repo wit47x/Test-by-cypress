@@ -7,11 +7,11 @@ describe('check checkout flow', () => {
         })
     });
 
-    it('open login page and add produck and checkout flow', () => {
+    it('open login page and add product and checkout flow', () => {
         cy.loginSauce(checkoutData.username, checkoutData.password)
 
         cy.url().should('include', '/inventory.html')
-        cy.get('.title').should('contain', 'Products')
+        cy.get('[data-test="title"]').should('contain', 'Products')
 
         cy.get('[data-test="add-to-cart-sauce-labs-backpack"]').click()
         cy.get('[data-test="shopping-cart-badge"]').should('contain', '1')
@@ -33,6 +33,7 @@ describe('check checkout flow', () => {
 
         cy.url().should('include', '/checkout-step-two.html')
         cy.get('[data-test="title"]').should('contain', 'Checkout: Overview')
+        cy.get('[data-test="total-label"]').should('contain', '$32.39')
 
         cy.get('[data-test="finish"]').click()
 
@@ -43,7 +44,7 @@ describe('check checkout flow', () => {
         cy.get('[data-test="back-to-products"]').click()
 
         cy.url().should('include', '/inventory.html')
-        cy.get('.title').should('contain', 'Products')
+        cy.get('[data-test="title"]').should('contain', 'Products')
 
         cy.get('[data-test="shopping-cart-badge"]').should('not.exist')
     });
